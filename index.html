@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="/photo-icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#121110" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.classList.remove("dark");
+          document.querySelector('meta[name="theme-color"]').content = "#fffcf7";
+        }
+      } catch {
+        // Keep the default dark theme when storage is unavailable.
+      }
+    </script>
     <title>Gözde Gürler — Product, Engineering &amp; Operations</title>
     <meta name="author" content="Gözde Gürler" />
     <meta name="description" content="Explore Gözde Gürler’s work in AI, iOS development and digital marketing, including Kelime Molası, a Turkish word game, and Fitloop’s ad analytics dashboard." />
@@ -20,18 +29,6 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Gözde Gürler, Product, Engineering and Operations in Istanbul" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      (() => {
-        const system = matchMedia("(prefers-color-scheme: dark)");
-        function applyTheme() {
-          let saved;
-          try { saved = localStorage.getItem("theme"); } catch {}
-          document.documentElement.classList.toggle("dark", saved ? saved === "dark" : system.matches);
-        }
-        applyTheme();
-        system.addEventListener("change", applyTheme);
-      })();
-    </script>
     <link rel="manifest" href="/manifest.json" />
   </head>
   <body>

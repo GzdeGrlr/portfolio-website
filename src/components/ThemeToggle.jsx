@@ -3,6 +3,7 @@ import { FiMoon, FiSun } from "react-icons/fi";
 export default function ThemeToggle() {
   function toggle() {
     const dark = document.documentElement.classList.toggle("dark");
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#121110" : "#fffcf7";
     try {
       localStorage.setItem("theme", dark ? "dark" : "light");
     } catch {
