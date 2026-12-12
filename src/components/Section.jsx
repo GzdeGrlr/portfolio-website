@@ -1,17 +1,16 @@
-import { motion } from "framer-motion";
-import { stagger, viewportOnce } from "../lib/motion";
-
-export default function Section({ id, className = "", children }) {
+export default function Section({ id, title, controls, children }) {
   return (
-    <motion.section
-      id={id}
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewportOnce}
-      variants={stagger}
-      className={`scroll-mt-24 px-6 py-16 sm:py-20 ${className}`}
-    >
-      <div className="mx-auto max-w-5xl">{children}</div>
-    </motion.section>
+    <section id={id} aria-labelledby={id + "-title"} className="wrap section">
+      <div className="heading">
+        <h2 id={id + "-title"}>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M1 29 12 3H19L8 29ZM13 29 24 3H31L20 29Z" fill="currentColor" />
+          </svg>
+          {title}
+        </h2>
+        {controls}
+      </div>
+      {children}
+    </section>
   );
 }

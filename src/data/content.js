@@ -1,18 +1,13 @@
-import introPhoto from "../assets/introPhoto.jpeg";
-import aiLearningAssistantImg from "../assets/AI-Learning-Assistant.png";
-import randomJokesImg from "../assets/random-jokes.png";
-import fitloopImg from "../assets/FitloopAdPerformance.png";
-import vardiyaKazancImg from "../assets/VardiyaKazanc.jpg";
-
 export const site = {
+  url: "https://gozdegurler.vercel.app/",
   name: "Gözde Gürler",
   initials: "GG",
-  tagline: "Product, Engineering & Operations",
-  taglineAreas: ["AI Solutions", "Process Improvement", "E-commerce, Fintech & EdTech"],
+  role: "Product, Engineering & Operations",
+  areas: ["AI Solutions", "Process Improvement", "E-commerce, Fintech & EdTech"],
   summary:
-    "I turn business needs and user problems into practical digital solutions. My experience spans e-commerce operations at eBay and ÇiçekSepeti, banking software at Intertech, and product development, test automation, and AI learning workflows at Workintech. Across these roles, I’ve connected the people who need a solution with the technology that makes it work—from understanding requirements to building, testing, and improving features. Today, I bring that perspective to product management and hands-on development, including an AI analytics agent and an iOS app published on the App Store.",
-  photo: introPhoto,
-  location: "Istanbul, Türkiye",
+    "I started in e-commerce operations at ÇiçekSepeti and eBay, helping sellers get their products online. I then built banking software at Intertech and AI-assisted learning tools at Workintech. Today, I bring product thinking and hands-on engineering together, from understanding a user’s problem to building and testing a solution.",
+  photo: "/images/gozde-gurler.webp",
+  location: "Istanbul, Turkey",
 };
 
 export const links = {
@@ -22,11 +17,11 @@ export const links = {
 };
 
 export const navItems = [
+  { id: "intro", label: "Home" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
 ];
 
 export const experience = [
@@ -94,6 +89,9 @@ export const skillGroups = [
       "Product Development",
       "Feature Prioritization",
       "User Journey Analysis",
+      "Digital Marketing",
+      "Search Engine Optimization (SEO)",
+      "Generative Engine Optimization (GEO)",
       "Conversion Optimization",
       "Stakeholder Management",
       "Agile / Scrum",
@@ -119,6 +117,8 @@ export const skillGroups = [
       "SQL (MySQL, SQL Server)",
       "Data Analysis",
       "KPI Tracking",
+      "Ad Performance Analysis",
+      "Conversion Analysis",
       "Looker Studio",
       "Power BI",
       "QlikSense",
@@ -144,41 +144,56 @@ export const skillGroups = [
 
 export const projects = [
   {
-    title: "Fitloop Ad Performance",
+    id: "kelime-molasi",
+    title: "Kelime Molası",
+    category: "Mobile",
     description:
-      "A marketing team asks the same ad questions every day, plus many one-off ones. I split them: a dashboard answers the daily questions and an AI analyst answers the rest, both from the same metrics, so the numbers always match. When the team keeps asking the agent something, it moves onto the dashboard. Every number is checked by 167 tests and an eval set, so the team can trust what the agent says.",
-    image: fitloopImg,
-    tech: ["Next.js", "TypeScript", "LLM Agent", "Claude API", "Tool Calling"],
+      "I built a Turkish word search game for short breaks. Players can swipe or tap to find words across 150 levels in 15 themes, with progress saved on their iPhone.",
+    images: [
+      { src: "/images/kelime-molasi-Game.webp", alt: "A coffee-themed Turkish word search with three words found" },
+      { src: "/images/kelime-molasi-Themes.webp", alt: "Theme choices including coffee, rain, books and the seaside" },
+      { src: "/images/kelime-molasi-Home.webp", alt: "Kelime Molası home screen showing reading theme progress" },
+      { src: "/images/kelime-molasi-LevelComplete.webp", alt: "Completed level in Kelime Molası" },
+      { src: "/images/kelime-molasi-Collection.webp", alt: "Collection of unlocked theme cards" },
+    ],
+    tech: ["Swift", "SwiftUI", "Firebase", "StoreKit", "Google AdMob"],
+    live: "https://apps.apple.com/tr/app/kelime-molas%C4%B1/id6811361865",
+    liveLabel: "App Store",
+  },
+  {
+    id: "fitloop",
+    title: "Fitloop Ad Performance",
+    category: "AI",
+    description:
+      "I built a Claude-powered AI agent that compares Meta and TikTok campaigns and links its answers to the dashboard. Both use the same metrics, covered by 167 unit tests. The demo runs on simulated ad data.",
+    images: [{ src: "/images/FitloopAdPerformance.webp", alt: "Fitloop dashboard with campaign spend, revenue and conversion metrics" }],
+    tech: ["AI Agent", "Claude API", "Tool Calling", "Next.js", "TypeScript"],
     repo: "https://github.com/GzdeGrlr/fitloop-ad-performance",
     live: "https://fitloop-ad-performance.vercel.app",
     liveLabel: "Live demo",
   },
   {
-    title: "Vardiya Kazanç",
-    description:
-      "Couriers rarely know what they actually earn per hour once fuel and other costs come out. This iOS app tracks shifts, deliveries, tips and expenses and shows real net earnings. Data stays on the phone for privacy, and the business model is a free version with ads plus a one-time Premium instead of a subscription.",
-    image: vardiyaKazancImg,
-    tech: ["React Native", "Expo", "TypeScript", "SQLite", "StoreKit"],
-    live: "https://apps.apple.com/tr/app/vardiya-kazan%C3%A7/id6809516757",
-    liveLabel: "App Store",
-  },
-  {
+    id: "learning-assistant",
     title: "Personalized Learning Assistant",
+    category: "AI",
     description:
-      "An AI-powered learning assistant that analyzes student performance data to generate personalized study plans and recommendations, supporting data-driven learning workflows.",
-    image: aiLearningAssistantImg,
-    tech: ["Claude Artifact", "Data Analysis", "Workflow", "Automation"],
+      "I designed an AI assistant that uses student performance data to recommend what to study next and create individual study plans.",
+    images: [{ src: "/images/AI-Learning-Assistant.webp", alt: "Learning assistant start screen with separate teacher and student views" }],
+    tech: ["Claude Artifact", "Data Analysis", "Automation"],
     live: "https://claude.ai/public/artifacts/56c31e5a-74ae-40b6-8180-6c7dd4e11a6c",
     liveLabel: "View demo",
   },
   {
+    id: "give-it-a-laugh",
     title: "Give it a laugh!",
+    category: "Web",
     description:
-      "A random-jokes app built with async Redux and a public jokes API — laugh for a moment and save the jokes you loved.",
-    image: randomJokesImg,
+      "A small React app for finding and saving jokes. I used Redux to manage requests to a public jokes API and keep track of favorites.",
+    images: [{ src: "/images/random-jokes.webp", alt: "A cat joke with controls to save it or fetch another joke" }],
     tech: ["React", "Redux", "Router", "Axios"],
     repo: "https://github.com/GzdeGrlr/give-it-a-laugh",
     live: "https://give-it-a-laugh.vercel.app/",
+    liveLabel: "Live app",
   },
 ];
 

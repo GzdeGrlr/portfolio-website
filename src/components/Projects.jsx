@@ -1,68 +1,88 @@
-import { motion } from "framer-motion";
-import { BsChevronDoubleRight, BsGithub } from "react-icons/bs";
+import { useRef, useState } from "react";
+import { BsGithub } from "react-icons/bs";
+import { FiArrowUpRight, FiArrowLeft, FiArrowRight, FiMaximize2, FiX } from "react-icons/fi";
 import { projects } from "../data/content";
-import { fadeUp } from "../lib/motion";
 import Section from "./Section";
-import SectionHeading from "./SectionHeading";
+
+const filters = ["All", ...new Set(projects.map((project) => project.category))];
+
+function ProjectLinks({ project }) {
+  return (
+    <div className="project-links">
+      <a href={project.live} target="_blank" rel="noreferrer">{project.liveLabel} <FiArrowUpRight /></a>
+      {project.repo && <a href={project.repo} target="_blank" rel="noreferrer"><BsGithub /> GitHub</a>}
+    </div>
+  );
+}
+
+function Preview({ project }) {
+  const dialog = useRef(null);
+  const [index, setIndex] = useState(0);
+  const { images, title } = project;
+  const gallery = images.length > 1;
+  const step = (amount) => setIndex((i) => (i + amount + images.length) % images.length);
+
+  return (
+    <>
+      <button className="preview" onClick={() => dialog.current.showModal()} aria-label={"Preview " + title} aria-haspopup="dialog">
+        {images.slice(0, 2).map(({ src, alt }) => (
+          <span className={gallery ? "phone" : "screen"} key={src}>
+            <img src={src} alt={alt} loading="lazy" />
+          </span>
+        ))}
+        <span className="expand"><FiMaximize2 /></span>
+      </button>
+      <dialog ref={dialog} aria-label={title} onClose={() => setIndex(0)}
+        onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") step(1);
+          if (event.key === "ArrowLeft") step(-1);
+        }}>
+        <div className="viewer">
+          <div className="viewer-title">
+            <strong>{title}</strong>
+            <button className="icon" aria-label="Close preview" onClick={() => dialog.current.close()}><FiX /></button>
+          </div>
+          <div className="viewer-art">
+            {gallery && <button className="icon" aria-label="Previous screenshot" onClick={() => step(-1)}><FiArrowLeft /></button>}
+            <img src={images[index].src} alt={images[index].alt} loading="lazy" />
+            {gallery && <button className="icon" aria-label="Next screenshot" onClick={() => step(1)}><FiArrowRight /></button>}
+          </div>
+          <div className="viewer-caption">
+            <ProjectLinks project={project} />
+            {gallery && <span aria-live="polite">{index + 1} / {images.length}</span>}
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
 
 export default function Projects() {
+  const [filter, setFilter] = useState("All");
+  const filtered = projects.filter((p) => filter === "All" || p.category === filter);
+  const controls = (
+    <div className="filters" role="group" aria-label="Filter projects">
+      {filters.map((name) => (
+        <button key={name} aria-pressed={name === filter} onClick={() => setFilter(name)}>{name}</button>
+      ))}
+    </div>
+  );
+
   return (
-    <Section id="projects">
-      <SectionHeading>Projects</SectionHeading>
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {projects.map((project) => (
-          <motion.article
-            key={project.title}
-            variants={fadeUp}
-            whileHover={{ y: -6 }}
-            className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-xl hover:shadow-brand-600/10 dark:border-slate-800 dark:bg-slate-900"
-          >
-            <img
-              src={project.image}
-              alt={`${project.title} screenshot`}
-              className="aspect-video w-full object-cover object-top"
-            />
-            <div className="flex flex-1 flex-col p-6">
-              <h3 className="font-display text-xl font-medium text-slate-900 dark:text-white">
-                {project.title}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {project.description}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-brand-600/30 px-3 py-1 text-xs font-medium text-brand-700 dark:border-brand-400/30 dark:text-brand-300"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-6 flex items-center gap-5 text-sm font-medium">
-                {project.repo && (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1.5 text-slate-600 transition-colors hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
-                  >
-                    <BsGithub /> GitHub
-                  </a>
-                )}
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1 text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
-                  >
-                    {project.liveLabel ?? "Live app"} <BsChevronDoubleRight />
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.article>
+    <Section id="projects" title="Selected projects" controls={controls}>
+      <p className="sr-only" role="status">{filtered.length} projects shown</p>
+      <div className="project-grid">
+        {filtered.map((project) => (
+          <article key={project.id} id={project.id}>
+            <Preview project={project} />
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <ul className="tags">
+              {project.tech.map((tool) => <li key={tool}>{tool}</li>)}
+            </ul>
+            <ProjectLinks project={project} />
+          </article>
         ))}
       </div>
     </Section>

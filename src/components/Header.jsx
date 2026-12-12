@@ -1,28 +1,61 @@
+import { useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import { navItems, site } from "../data/content";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("intro");
+  const trigger = useRef(null);
+
+  useEffect(() => {
+    const sections = navItems.map(({ id }) => document.getElementById(id));
+    const update = () => {
+      const current = sections.findLast((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.35);
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      setActive(bottom ? "education" : current?.id ?? "intro");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur dark:border-slate-800/60 dark:bg-slate-950/80">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <a
-          href="#intro"
-          className="font-display text-xl font-semibold tracking-wide text-brand-700 dark:text-brand-400"
-        >
-          {site.initials}
+    <header
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          trigger.current.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="wrap bar">
+        <a className="logo" href="#intro" aria-label={site.name + " home"} onClick={() => setOpen(false)}>
+          {site.initials[0]}<span>.</span>{site.initials[1]}
         </a>
-        <nav className="hidden items-center gap-6 sm:flex">
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
-            >
-              {item.label}
-            </a>
+        <button ref={trigger} className="menu icon" aria-expanded={open} aria-controls="navigation"
+          aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+        <nav aria-label="Main" id="navigation" className={open ? "open" : ""}>
+          {navItems.map(({ id, label }) => (
+            <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}>{label}</a>
           ))}
         </nav>
-        <ThemeToggle />
+        <div className="actions">
+          <ThemeToggle />
+          <a className="pill talk" href="#contact" onClick={() => setOpen(false)}>
+            Let’s talk <FiArrowUpRight />
+          </a>
+        </div>
       </div>
     </header>
   );
