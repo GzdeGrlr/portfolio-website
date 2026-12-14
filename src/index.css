@@ -203,7 +203,50 @@ nav a[aria-current]::after, nav a:hover::after { transform: scaleX(1); }
   margin-top: 22px; max-width: min(94%, 590px); font-size: clamp(16px,1.3vw,18px);
   letter-spacing: -.014em; line-height: 1.62; color: var(--muted);
 }
-.hero-links { gap: 27px; margin-top: 33px; }
+.hero-links { gap: 14px; margin-top: 33px; flex-wrap: wrap; }
+.hero-links .twin-link { color: var(--ink); background: transparent; border: 1px solid var(--line); gap: 10px; }
+.hero-links .twin-link svg { color: var(--accent); }
+.hero-links .twin-link:hover { background: var(--tint-soft); border-color: var(--accent); box-shadow: none; }
+.twin-link:hover svg { transform: rotate(-12deg); }
+.twin-dialog { width: min(94vw, 820px); max-width: 100%; max-height: 100dvh; }
+.twin-panel { display: flex; flex-direction: column; height: min(96dvh, 980px); }
+.twin-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 12px 6px 20px; border-bottom: 1px solid var(--line);
+}
+.twin-bar strong { font-size: 15px; }
+.twin-bar a { margin-left: auto; margin-right: 10px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 560; }
+.twin-bar a:hover { color: var(--highlight); }
+/* Gradio renders a fixed-height chat and wide example cards in the frame. */
+.twin-content { --chat-scale: 1; flex: 1; position: relative; display: grid; place-items: center; overflow: hidden; }
+.twin-content iframe {
+  position: absolute;
+  inset: 0;
+  width: calc(100% / var(--chat-scale));
+  height: calc(100% / var(--chat-scale));
+  transform-origin: top left;
+  transform: scale(var(--chat-scale));
+}
+@media (max-height: 965px), (max-width: 425px) {
+  .twin-content { --chat-scale: .86; }
+}
+@media (max-width: 365px) {
+  .twin-content { --chat-scale: .78; }
+  .twin-bar a { font-size: 12px; margin-right: 2px; }
+}
+.twin-content [role=status] { color: var(--muted); }
+@media (max-width: 1200px) {
+  .hero-links .social { width: 100%; }
+  .hero-links .social::before { display: none; }
+}
+@media (max-width: 900px) {
+  .hero-links .pill { font-size: 15px; padding-inline: 16px; height: 48px; gap: 8px; }
+}
+@media (max-width: 680px) {
+  .hero-links .social { justify-content: center; }
+  .twin-dialog { width: 100%; border-radius: 0; }
+  .twin-panel { height: 100dvh; }
+}
 .social { gap: 7px; }
 .hero-links .social::before { content: ""; width: 1px; height: 27px; background: var(--line); margin-right: 12px; }
 .social a:last-child { font-size: 23px; }
@@ -334,7 +377,10 @@ li::marker { color: var(--accent); }
 .education .period { color: var(--highlight); }
 footer { background: var(--tint-soft); padding: 65px 0 22px; }
 footer h2 { font-size: clamp(65px,7vw,98px); gap: 0; }
-.email { margin-top: 14px; font-size: clamp(20px, 2.5vw,32px); letter-spacing: -.04em; }
+.contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; margin-top: 18px; }
+.contact-links .twin-link { gap: 10px; }
+.contact-links .twin-link svg { color: #ed6000; }
+.email { font-size: clamp(20px, 2.5vw,32px); letter-spacing: -.04em; }
 .end { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 65px; font-size: 14px; }
 .end .social { margin-left: auto; margin-right: 28px; }
 .end > a { border: 1px solid var(--ink); }
@@ -373,8 +419,6 @@ footer h2 { font-size: clamp(65px,7vw,98px); gap: 0; }
   }
   nav.open { display: flex; }
   .hero-links { gap: 12px; }
-  .hero-links .pill { padding: 0 20px; font-size: 15px; height: 48px; }
-  .hero-links .social::before { display: none; }
   .social { gap: 1px; }
   .section { padding-block: 46px; }
   .filters button { padding: 7px 15px; }
@@ -402,7 +446,7 @@ footer h2 { font-size: clamp(65px,7vw,98px); gap: 0; }
   .role { font-size: min(5.58vw,28px); }
   .areas { font-size: clamp(14px,3.8vw,16px); max-width: 410px; margin: 10px auto 0; }
   .summary { margin: 20px auto 0; max-width: 460px; text-wrap: pretty; }
-  .hero-links { margin-top: 22px; justify-content: center; gap: 5vw; }
+  .hero-links { margin-top: 22px; justify-content: center; gap: 10px; }
   .heading { margin-bottom: 24px; }
   h2 { font-size: min(8.4vw,38px); gap: 11px; }
   .filters { gap: 7px; }
@@ -420,9 +464,11 @@ footer h2 { font-size: clamp(65px,7vw,98px); gap: 0; }
   footer { padding-top: 40px; }
   footer h2 { font-size: 60px; }
 }
-@media (max-width: 365px) {
-  .hero-links .pill { padding: 0 14px; gap: 6px; }
+@media (max-width: 385px) {
+  .hero-links .pill { padding: 0 10px; gap: 5px; font-size: 14px; }
   .hero-links { gap: 5px; }
+}
+@media (max-width: 365px) {
   .filters button { padding-inline: 12px; }
   .skills { grid-template-columns: 1fr; }
   .skills h3 { flex-direction: row; }

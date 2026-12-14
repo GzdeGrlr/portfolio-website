@@ -1,3 +1,4 @@
+import { DigitalTwinProvider } from "./components/DigitalTwin";
 import CursorTrail from "./components/CursorTrail";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -9,7 +10,7 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <>
+    <DigitalTwinProvider>
       <a href="#main" className="skip">Skip to content</a>
       <Header />
       <main id="main">
@@ -21,6 +22,6 @@ export default function App() {
       </main>
       <Footer />
       <CursorTrail />
-    </>
+    </DigitalTwinProvider>
   );
 }

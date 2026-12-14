@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import DigitalTwin from "./DigitalTwin";
 import Portrait from "./Portrait";
 import { FiArrowDown, FiFlag, FiGlobe, FiShuffle } from "react-icons/fi";
 import { site } from "../data/content";
@@ -77,6 +78,7 @@ export default function Hero() {
         <p className="summary">{site.summary}</p>
         <div className="hero-links">
           <a className="pill" href="#projects">View projects <FiArrowDown /></a>
+          <DigitalTwin />
           <SocialLinks />
         </div>
       </div>

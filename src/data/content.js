@@ -11,6 +11,7 @@ export const site = {
 };
 
 export const links = {
+  twin: "https://digital-twin-gn2f.onrender.com/",
   github: "https://github.com/GzdeGrlr",
   linkedin: "https://www.linkedin.com/in/gozde-gurler/",
   email: "gzde.gurler@gmail.com",
