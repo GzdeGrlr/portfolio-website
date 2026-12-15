@@ -335,7 +335,26 @@ article { display: flex; flex-direction: column; align-items: start; animation: 
 h3, .job strong { display: block; font-size: 22px; font-weight: 660; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); }
 article h3 { margin: 24px 0 10px; font-size: clamp(23px,2.05vw,29px); }
 article p, .skills, .education p, .job-details { color: var(--muted); line-height: 1.65; }
-article p { flex-grow: 1; }
+.project-decision {
+  margin-top: 18px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+}
+.project-decision h4 {
+  margin-bottom: 4px;
+  color: var(--highlight);
+  font-size: 14px;
+  font-weight: 680;
+}
+.project-decision p { color: var(--ink); }
+@media (min-width: 681px) {
+  .project-grid article {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 20px 0; }
 .tags li { background: var(--wash); font-size: 13px; color: var(--muted); font-weight: 550; padding: 5px 12px; border-radius: 25px; }
 .project-links { gap: 24px; font-size: 15px; font-weight: 620; }

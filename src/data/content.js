@@ -145,12 +145,33 @@ export const skillGroups = [
 
 export const projects = [
   {
+    id: "pmdeck",
+    title: "PMDeck",
+    categories: ["Web", "AI"],
+    description:
+      "PMDeck turns meeting notes and customer feedback into editable product requirements, user stories, and QA test cases.",
+    decision:
+      "I let visitors compare four drafts from one sample meeting before signing in, so they can judge the results without sharing private notes.",
+    images: [
+      { src: "/images/pmdeck-desktop.webp", alt: "PMDeck showing a meeting transcript alongside a draft product requirements document" },
+      { src: "/images/pmdeck-qa.webp", alt: "Three QA test cases generated from a discussion about sharing dashboards" },
+      { src: "/images/pmdeck-mobile.webp", alt: "PMDeck’s document templates and sample transcript on mobile" },
+      { src: "/images/pmdeck-acceptance-criteria.webp", alt: "Acceptance criteria for dashboard access, permissions, and revoked links" },
+    ],
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "OpenAI"],
+    repo: "https://github.com/GzdeGrlr/pmdeck",
+    live: "https://pmdeck.vercel.app/",
+    liveLabel: "Live demo",
+  },
+  {
     id: "kelime-molasi",
     title: "Kelime Molası",
     categories: ["Mobile"],
     applicationCategory: "GameApplication",
     description:
-      "I built a Turkish word search game for short breaks. Players can swipe or tap to find words across 150 levels in 15 themes, with progress saved on their iPhone.",
+      "Kelime Molası is a Turkish word search game for short breaks, with 150 levels across 15 themes. Players can save their progress on their iPhone.",
+    decision:
+      "I added a two-tap option for players who find swiping difficult. Tapping the first and last letters selects the whole word.",
     images: [
       { src: "/images/kelime-molasi-Game.webp", alt: "A coffee-themed Turkish word search with three words found" },
       { src: "/images/kelime-molasi-Themes.webp", alt: "Theme choices including coffee, rain, books and the seaside" },
@@ -167,28 +188,13 @@ export const projects = [
     title: "Fitloop Ad Performance",
     categories: ["AI"],
     description:
-      "I built a Claude-powered AI agent that compares Meta and TikTok campaigns and links its answers to the dashboard. Both use the same metrics, covered by 167 unit tests. The demo runs on simulated ad data.",
+      "Fitloop pairs an ad dashboard with a Claude-powered AI agent. Both use the same metrics, covered by 167 unit tests. The demo uses simulated Meta and TikTok data.",
+    decision:
+      "I linked each answer to the dashboard view behind it so marketers can check the numbers before changing a campaign budget.",
     images: [{ src: "/images/FitloopAdPerformance.webp", alt: "Fitloop dashboard with campaign spend, revenue and conversion metrics" }],
     tech: ["AI Agent", "Claude API", "Tool Calling", "Next.js", "TypeScript"],
     repo: "https://github.com/GzdeGrlr/fitloop-ad-performance",
     live: "https://fitloop-ad-performance.vercel.app",
-    liveLabel: "Live demo",
-  },
-  {
-    id: "pmdeck",
-    title: "PMDeck",
-    categories: ["Web", "AI"],
-    description:
-      "I built PMDeck to turn meeting notes and customer feedback into editable product documents. The demo shows how one conversation about sharing dashboards becomes user stories, acceptance criteria, and QA tests.",
-    images: [
-      { src: "/images/pmdeck-desktop.webp", alt: "PMDeck showing a meeting transcript alongside a draft product requirements document" },
-      { src: "/images/pmdeck-qa.webp", alt: "Three QA test cases generated from a discussion about sharing dashboards" },
-      { src: "/images/pmdeck-mobile.webp", alt: "PMDeck’s document templates and sample transcript on mobile" },
-      { src: "/images/pmdeck-acceptance-criteria.webp", alt: "Acceptance criteria for dashboard access, permissions, and revoked links" },
-    ],
-    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "OpenAI"],
-    repo: "https://github.com/GzdeGrlr/pmdeck",
-    live: "https://pmdeck.vercel.app/",
     liveLabel: "Live demo",
   },
   {
@@ -197,7 +203,9 @@ export const projects = [
     categories: ["Mobile"],
     applicationCategory: "FinanceApplication",
     description:
-      "I built an iPhone app for couriers to see what they earn per hour after expenses. They can track shifts, deliveries, and tips, then compare their net earnings with daily and weekly goals.",
+      "Vardiya Kazanç helps couriers track shifts, deliveries, tips, and expenses on their iPhone. Their earnings records stay on the device.",
+    decision:
+      "I put net hourly pay alongside daily totals so couriers can compare shifts of different lengths after accounting for fuel and other costs.",
     images: [
       { src: "/images/vardiya-01-bugun.webp", alt: "Vardiya Kazanç home screen with daily net earnings and an earnings goal" },
       { src: "/images/vardiya-05-aktif.webp", alt: "Active courier shift with controls to record deliveries, tips, and expenses" },

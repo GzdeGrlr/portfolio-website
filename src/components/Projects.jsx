@@ -79,6 +79,10 @@ export default function Projects() {
             <Preview project={project} />
             <h3>{project.title}</h3>
             <p>{project.description}</p>
+            <div className="project-decision">
+              <h4>Product decision</h4>
+              <p>{project.decision}</p>
+            </div>
             <ul className="tags">
               {project.tech.map((tool) => <li key={tool}>{tool}</li>)}
             </ul>

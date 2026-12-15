@@ -50,7 +50,7 @@ const structured = {
       "@type": project.categories.includes("Mobile") ? "MobileApplication" : "WebApplication",
       "@id": absolute("#" + project.id),
       name: project.title,
-      description: project.description,
+      description: [project.description, project.decision].join(" "),
       url: project.live,
       screenshot: absolute(project.images[0].src),
       author: person,
@@ -86,7 +86,7 @@ ${site.areas.join(" · ")}
 
 ## Projects
 
-${projects.map((p) => `- [${p.title}](${p.live}): ${p.description}`).join("\n")}
+${projects.map((p) => `- [${p.title}](${p.live}): ${p.description} ${p.decision}`).join("\n")}
 
 ## Background
 
