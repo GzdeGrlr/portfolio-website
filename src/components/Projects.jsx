@@ -4,7 +4,7 @@ import { FiArrowUpRight, FiArrowLeft, FiArrowRight, FiMaximize2, FiX } from "rea
 import { projects } from "../data/content";
 import Section from "./Section";
 
-const filters = ["All", ...new Set(projects.map((project) => project.category))];
+const filters = ["All", ...new Set(projects.flatMap((project) => project.categories))];
 
 function ProjectLinks({ project }) {
   return (
@@ -19,20 +19,21 @@ function Preview({ project }) {
   const dialog = useRef(null);
   const [index, setIndex] = useState(0);
   const { images, title } = project;
+  const mobile = project.categories.includes("Mobile");
   const gallery = images.length > 1;
   const step = (amount) => setIndex((i) => (i + amount + images.length) % images.length);
 
   return (
     <>
       <button className="preview" onClick={() => dialog.current.showModal()} aria-label={"Preview " + title} aria-haspopup="dialog">
-        {images.slice(0, 2).map(({ src, alt }) => (
-          <span className={gallery ? "phone" : "screen"} key={src}>
+        {images.slice(0, mobile ? 2 : 1).map(({ src, alt }) => (
+          <span className={mobile ? "phone" : "screen"} key={src}>
             <img src={src} alt={alt} loading="lazy" />
           </span>
         ))}
         <span className="expand"><FiMaximize2 /></span>
       </button>
-      <dialog ref={dialog} aria-label={title} onClose={() => setIndex(0)}
+      <dialog ref={dialog} aria-label={title} className={mobile ? "mobile-gallery" : "web-gallery"} onClose={() => setIndex(0)}
         onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") step(1);
@@ -60,7 +61,7 @@ function Preview({ project }) {
 
 export default function Projects() {
   const [filter, setFilter] = useState("All");
-  const filtered = projects.filter((p) => filter === "All" || p.category === filter);
+  const filtered = projects.filter((p) => filter === "All" || p.categories.includes(filter));
   const controls = (
     <div className="filters" role="group" aria-label="Filter projects">
       {filters.map((name) => (

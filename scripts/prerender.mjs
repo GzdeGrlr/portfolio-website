@@ -47,16 +47,16 @@ const structured = {
       knowsAbout: [...site.areas, ...skillGroups.flatMap(({ items }) => items)],
     },
     ...projects.map((project) => ({
-      "@type": project.category === "Mobile" ? "MobileApplication" : "WebApplication",
+      "@type": project.categories.includes("Mobile") ? "MobileApplication" : "WebApplication",
       "@id": absolute("#" + project.id),
       name: project.title,
       description: project.description,
       url: project.live,
       screenshot: absolute(project.images[0].src),
       author: person,
-      ...(project.id === "kelime-molasi" && {
+      ...(project.categories.includes("Mobile") && {
         operatingSystem: "iOS",
-        applicationCategory: "GameApplication",
+        applicationCategory: project.applicationCategory,
         inLanguage: "tr",
         installUrl: project.live,
       }),

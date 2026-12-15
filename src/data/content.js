@@ -147,7 +147,8 @@ export const projects = [
   {
     id: "kelime-molasi",
     title: "Kelime Molası",
-    category: "Mobile",
+    categories: ["Mobile"],
+    applicationCategory: "GameApplication",
     description:
       "I built a Turkish word search game for short breaks. Players can swipe or tap to find words across 150 levels in 15 themes, with progress saved on their iPhone.",
     images: [
@@ -164,7 +165,7 @@ export const projects = [
   {
     id: "fitloop",
     title: "Fitloop Ad Performance",
-    category: "AI",
+    categories: ["AI"],
     description:
       "I built a Claude-powered AI agent that compares Meta and TikTok campaigns and links its answers to the dashboard. Both use the same metrics, covered by 167 unit tests. The demo runs on simulated ad data.",
     images: [{ src: "/images/FitloopAdPerformance.webp", alt: "Fitloop dashboard with campaign spend, revenue and conversion metrics" }],
@@ -174,27 +175,39 @@ export const projects = [
     liveLabel: "Live demo",
   },
   {
-    id: "learning-assistant",
-    title: "Personalized Learning Assistant",
-    category: "AI",
+    id: "pmdeck",
+    title: "PMDeck",
+    categories: ["Web", "AI"],
     description:
-      "I designed an AI assistant that uses student performance data to recommend what to study next and create individual study plans.",
-    images: [{ src: "/images/AI-Learning-Assistant.webp", alt: "Learning assistant start screen with separate teacher and student views" }],
-    tech: ["Claude Artifact", "Data Analysis", "Automation"],
-    live: "https://claude.ai/public/artifacts/56c31e5a-74ae-40b6-8180-6c7dd4e11a6c",
-    liveLabel: "View demo",
+      "I built PMDeck to turn meeting notes and customer feedback into editable product documents. The demo shows how one conversation about sharing dashboards becomes user stories, acceptance criteria, and QA tests.",
+    images: [
+      { src: "/images/pmdeck-desktop.webp", alt: "PMDeck showing a meeting transcript alongside a draft product requirements document" },
+      { src: "/images/pmdeck-qa.webp", alt: "Three QA test cases generated from a discussion about sharing dashboards" },
+      { src: "/images/pmdeck-mobile.webp", alt: "PMDeck’s document templates and sample transcript on mobile" },
+      { src: "/images/pmdeck-acceptance-criteria.webp", alt: "Acceptance criteria for dashboard access, permissions, and revoked links" },
+    ],
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "OpenAI"],
+    repo: "https://github.com/GzdeGrlr/pmdeck",
+    live: "https://pmdeck.vercel.app/",
+    liveLabel: "Live demo",
   },
   {
-    id: "give-it-a-laugh",
-    title: "Give it a laugh!",
-    category: "Web",
+    id: "vardiya-kazanc",
+    title: "Vardiya Kazanç",
+    categories: ["Mobile"],
+    applicationCategory: "FinanceApplication",
     description:
-      "A small React app for finding and saving jokes. I used Redux to manage requests to a public jokes API and keep track of favorites.",
-    images: [{ src: "/images/random-jokes.webp", alt: "A cat joke with controls to save it or fetch another joke" }],
-    tech: ["React", "Redux", "Router", "Axios"],
-    repo: "https://github.com/GzdeGrlr/give-it-a-laugh",
-    live: "https://give-it-a-laugh.vercel.app/",
-    liveLabel: "Live app",
+      "I built an iPhone app for couriers to see what they earn per hour after expenses. They can track shifts, deliveries, and tips, then compare their net earnings with daily and weekly goals.",
+    images: [
+      { src: "/images/vardiya-01-bugun.webp", alt: "Vardiya Kazanç home screen with daily net earnings and an earnings goal" },
+      { src: "/images/vardiya-05-aktif.webp", alt: "Active courier shift with controls to record deliveries, tips, and expenses" },
+      { src: "/images/vardiya-02-istatistik.webp", alt: "Weekly net earnings, time worked, and deliveries over the past seven days" },
+      { src: "/images/vardiya-03-gecmis.webp", alt: "Shift history filters for date, delivery platform, and vehicle" },
+      { src: "/images/vardiya-06-bitir-ozet.webp", alt: "End-of-shift form for mileage, bonuses, tips, and other earnings" },
+    ],
+    tech: ["React Native", "Expo", "TypeScript", "SQLite", "StoreKit"],
+    live: "https://apps.apple.com/tr/app/vardiya-kazan%C3%A7/id6809516757",
+    liveLabel: "App Store",
   },
 ];
 

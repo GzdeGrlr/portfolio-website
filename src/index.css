@@ -295,8 +295,9 @@ h2:hover svg { transform: translateX(4px) skewX(-12deg); }
 article { display: flex; flex-direction: column; align-items: start; animation: rise .48s var(--ease); }
 #kelime-molasi { --tint: #badaa9; }
 #fitloop { --tint: #ffcf93; }
-#learning-assistant { --tint: #c2dbe9; }
-#give-it-a-laugh { --tint: #f4dd96; }
+#pmdeck { --tint: #bdb4fa; }
+#pmdeck .screen img { object-position: top; }
+#vardiya-kazanc { --tint: #aed8e5; }
 .preview, .viewer-art {
   background: linear-gradient(135deg,#ffffff38, transparent 65%), var(--tint);
   position: relative;
@@ -343,14 +344,32 @@ article p { flex-grow: 1; }
 .project-links svg { font-size: 18px; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog { width: min(94vw,1000px); margin: auto; background: var(--paper); color: var(--ink); border-radius: 20px; }
-#kelime-molasi dialog { width: min(94vw,540px); }
+.mobile-gallery { width: min(94vw,540px); }
 dialog[open] { animation: rise .3s var(--ease); }
 dialog::backdrop { background: #120f19ac; backdrop-filter: blur(5px); }
 .viewer-title, .viewer-caption { justify-content: space-between; padding: 12px 18px; }
 .viewer-art { justify-content: space-evenly; padding: 18px 0; }
 .viewer-art img { max-width: 94%; max-height: 65dvh; object-fit: contain; }
-#kelime-molasi .viewer-art img { max-width: 60%; border-radius: 15px; }
-.viewer-art button { background: var(--paper); }
+.mobile-gallery .viewer-art img { max-width: 60%; border-radius: 15px; }
+.viewer-art button { background: var(--paper); flex-shrink: 0; }
+.web-gallery .viewer-art:has(button) {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  justify-items: center;
+  padding-inline: 12px;
+  gap: 12px;
+}
+.web-gallery .viewer-art:has(button) img { width: 100%; max-width: 100%; height: 65dvh; }
+@media (max-width: 680px) {
+  .web-gallery .viewer-art:has(button) { grid-template-columns: 1fr 1fr; }
+  .web-gallery .viewer-art:has(button) img {
+    grid-area: 1 / 1 / 2 / 3;
+    height: min(55dvh, 95vw);
+  }
+  .web-gallery .viewer-art button:first-child { justify-self: end; }
+  .web-gallery .viewer-art button:last-child { justify-self: start; }
+}
 .viewer-caption { padding-block: 20px; }
 
 /* Background and contact */
